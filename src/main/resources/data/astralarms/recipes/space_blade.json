@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " E ",
+  " N ",
+  " B "
+ ],
+ "key": {
+  "E": {
+   "item": "minecraft:echo_shard"
+  },
+  "N": {
+   "item": "minecraft:netherite_sword"
+  },
+  "B": {
+   "item": "minecraft:nether_star"
+  }
+ },
+ "result": {
+  "item": "astralarms:space_blade"
+ }
+}

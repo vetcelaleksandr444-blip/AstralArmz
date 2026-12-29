@@ -1,0 +1,50 @@
+{
+ "time_stop": {
+  "sounds": [
+   "astralarms:time_stop"
+  ],
+  "subtitle": "subtitles.astralarms.time_stop"
+ },
+ "time_resume": {
+  "sounds": [
+   "astralarms:time_resume"
+  ],
+  "subtitle": "subtitles.astralarms.time_resume"
+ },
+ "slash": {
+  "sounds": [
+   "astralarms:slash"
+  ],
+  "subtitle": "subtitles.astralarms.slash"
+ },
+ "space_cut": {
+  "sounds": [
+   "astralarms:space_cut"
+  ],
+  "subtitle": "subtitles.astralarms.space_cut"
+ },
+ "rifle_shot": {
+  "sounds": [
+   "astralarms:rifle_shot"
+  ],
+  "subtitle": "subtitles.astralarms.rifle_shot"
+ },
+ "mark": {
+  "sounds": [
+   "astralarms:mark"
+  ],
+  "subtitle": "subtitles.astralarms.mark"
+ },
+ "charm": {
+  "sounds": [
+   "astralarms:charm"
+  ],
+  "subtitle": "subtitles.astralarms.charm"
+ },
+ "holy_beam": {
+  "sounds": [
+   "astralarms:holy_beam"
+  ],
+  "subtitle": "subtitles.astralarms.holy_beam"
+ }
+}
