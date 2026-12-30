@@ -20,9 +20,12 @@ import net.minecraftforge.registries.RegistryObject;
 import ru.astral.arms.entity.DirtBolt;
 import ru.astral.arms.entity.HolyPike;
 import ru.astral.arms.entity.LightDrone;
+import ru.astral.arms.entity.ShadowClone;
 import ru.astral.arms.entity.SpaceRift;
 import ru.astral.arms.entity.ThrownTrident;
 import ru.astral.arms.item.EclipseTetherItem;
+import ru.astral.arms.item.HeadbandItem;
+import ru.astral.arms.item.TailGemItem;
 import ru.astral.arms.item.LagonserItem;
 import ru.astral.arms.item.ShiftGlassItem;
 import ru.astral.arms.item.SpaceBladeItem;
@@ -43,6 +46,8 @@ public class AstralArms {
     public static final RegistryObject<Item> LAGONSER = ITEMS.register("lagonser", LagonserItem::new);
     public static final RegistryObject<Item> TETHER = ITEMS.register("eclipse_tether", EclipseTetherItem::new);
     public static final RegistryObject<Item> GLASS = ITEMS.register("shift_glass", ShiftGlassItem::new);
+    public static final RegistryObject<Item> HEADBAND = ITEMS.register("shinobi_headband", HeadbandItem::new);
+    public static final RegistryObject<Item> TAIL_GEM = ITEMS.register("tail_gem", TailGemItem::new);
     public static final RegistryObject<Item> CORE_MODEL = prop("tether_core");
     public static final RegistryObject<Item> LINK_MODEL = prop("tether_link");
     public static final RegistryObject<Item> ORB_MODEL = prop("water_orb");
@@ -57,6 +62,7 @@ public class AstralArms {
     public static final RegistryObject<EntityType<HolyPike>> PIKE = entity("holy_pike", HolyPike::new, 0.4f, 0.4f);
 
     public static final RegistryObject<EntityType<ThrownTrident>> TRIDENT = entity("thrown_lagonser", ThrownTrident::new, 0.6f, 0.6f);
+    public static final RegistryObject<EntityType<ShadowClone>> CLONE = entity("shadow_clone", ShadowClone::new, 0.6f, 1.8f);
     public static final RegistryObject<SoundEvent> S_WATERFALL = sound("waterfall");
     public static final RegistryObject<SoundEvent> S_THROW = sound("trident_throw");
     public static final RegistryObject<SoundEvent> S_CHAIN = sound("chain");
@@ -86,6 +92,8 @@ public class AstralArms {
                     out.accept(LAGONSER.get());
                     out.accept(TETHER.get());
                     out.accept(GLASS.get());
+                    out.accept(HEADBAND.get());
+                    out.accept(TAIL_GEM.get());
                 }).build());
     }
 
@@ -109,6 +117,8 @@ public class AstralArms {
         SOUNDS.register(bus);
         PARTICLES.register(bus);
         TABS.register(bus);
+        bus.addListener((net.minecraftforge.event.entity.EntityAttributeCreationEvent e) ->
+                e.put(CLONE.get(), ShadowClone.attributes().build()));
         Net.init();
     }
 }

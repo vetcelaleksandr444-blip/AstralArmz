@@ -42,5 +42,16 @@
  "subtitles.astralarms.chain": "chain",
  "subtitles.astralarms.grav_burst": "grav burst",
  "subtitles.astralarms.sand": "sand",
- "subtitles.astralarms.glass_flip": "glass flip"
+ "subtitles.astralarms.glass_flip": "glass flip",
+ "item.astralarms.shinobi_headband": "Повязка шиноби",
+ "item.astralarms.tail_gem": "Гем Хвостатого",
+ "entity.astralarms.shadow_clone": "Теневой клон",
+ "key.astralarms.cloak": "Покров Хвостов",
+ "key.astralarms.clones": "Теневое клонирование",
+ "key.astralarms.rasengan": "Расенган",
+ "key.astralarms.sage": "Режим отшельника",
+ "msg.astralarms.no_headband": "Сначала активируйте повязку шиноби",
+ "msg.astralarms.need_tails": "Нужно хвостов: %s",
+ "msg.astralarms.tails": "Открыто хвостов: %s",
+ "msg.astralarms.all_tails": "Все 9 хвостов уже открыты"
 }

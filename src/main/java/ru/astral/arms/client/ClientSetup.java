@@ -39,6 +39,7 @@ public final class ClientSetup {
         e.registerEntityRenderer(AstralArms.DRONE.get(), Renderers.Drone::new);
         e.registerEntityRenderer(AstralArms.PIKE.get(), Renderers.Pike::new);
         e.registerEntityRenderer(AstralArms.TRIDENT.get(), Renderers.Trident::new);
+        e.registerEntityRenderer(AstralArms.CLONE.get(), CloneRenderer::new);
     }
 
     @SubscribeEvent

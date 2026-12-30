@@ -42,5 +42,16 @@
  "subtitles.astralarms.chain": "chain",
  "subtitles.astralarms.grav_burst": "grav burst",
  "subtitles.astralarms.sand": "sand",
- "subtitles.astralarms.glass_flip": "glass flip"
+ "subtitles.astralarms.glass_flip": "glass flip",
+ "item.astralarms.shinobi_headband": "Shinobi Headband",
+ "item.astralarms.tail_gem": "Tailed Beast Gem",
+ "entity.astralarms.shadow_clone": "Shadow Clone",
+ "key.astralarms.cloak": "Tail Cloak",
+ "key.astralarms.clones": "Shadow Clones",
+ "key.astralarms.rasengan": "Rasengan",
+ "key.astralarms.sage": "Sage Mode",
+ "msg.astralarms.no_headband": "Activate the shinobi headband first",
+ "msg.astralarms.need_tails": "Tails required: %s",
+ "msg.astralarms.tails": "Tails unlocked: %s",
+ "msg.astralarms.all_tails": "All 9 tails are already unlocked"
 }

@@ -23,7 +23,8 @@ public final class Combat {
     /** Anything a direct hit may damage: not yourself, not your pets. */
     public static boolean canHit(LivingEntity e, ServerPlayer p) {
         return e != p && e.isAlive() && !(e instanceof ArmorStand) && !e.isSpectator()
-                && !(e instanceof TamableAnimal t && t.isOwnedBy(p));
+                && !(e instanceof TamableAnimal t && t.isOwnedBy(p))
+                && !(e instanceof ru.astral.arms.entity.ShadowClone c && p.getUUID().equals(c.ownerId()));
     }
 
     /** Who area abilities go after: monsters and whatever is currently attacking you. */

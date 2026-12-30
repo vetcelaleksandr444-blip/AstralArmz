@@ -15,12 +15,13 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import ru.astral.arms.item.AstralWeapon;
 import ru.astral.arms.logic.Fx;
 import ru.astral.arms.logic.TimeStop;
+import ru.astral.arms.shinobi.ShinobiSkills;
 
 import java.util.Optional;
 import java.util.function.Supplier;
 
 public final class Net {
-    private static final String VERSION = "2";
+    private static final String VERSION = "3";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(AstralArms.ID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
@@ -89,6 +90,40 @@ public final class Net {
         }
     }
 
+    /** Client -> server: a shinobi skill key was pressed. */
+    public record SkillPress(ShinobiSkills.Skill skill) {
+        static void encode(SkillPress p, FriendlyByteBuf b) { b.writeEnum(p.skill); }
+        static SkillPress decode(FriendlyByteBuf b) { return new SkillPress(b.readEnum(ShinobiSkills.Skill.class)); }
+        static void handle(SkillPress p, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> {
+                ServerPlayer player = ctx.get().getSender();
+                if (player == null || player.isSpectator() || !player.isAlive() || TimeStop.isFrozen(player)) return;
+                ShinobiSkills.use(player, p.skill);
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Server -> client: shinobi state of one player, times are ticks left. */
+    public record ShinobiSync(int entity, boolean headband, int tails, int cloak, int sage, int rasengan,
+                              int cloakCooldown, int cloneCooldown, int rasenganCooldown, int sageCooldown) {
+        static void encode(ShinobiSync m, FriendlyByteBuf b) {
+            b.writeInt(m.entity); b.writeBoolean(m.headband); b.writeVarInt(m.tails);
+            b.writeVarInt(m.cloak); b.writeVarInt(m.sage); b.writeVarInt(m.rasengan);
+            b.writeVarInt(m.cloakCooldown); b.writeVarInt(m.cloneCooldown);
+            b.writeVarInt(m.rasenganCooldown); b.writeVarInt(m.sageCooldown);
+        }
+        static ShinobiSync decode(FriendlyByteBuf b) {
+            return new ShinobiSync(b.readInt(), b.readBoolean(), b.readVarInt(), b.readVarInt(), b.readVarInt(),
+                    b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt());
+        }
+        static void handle(ShinobiSync m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                    () -> () -> ru.astral.arms.client.ClientShinobi.receive(m)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
     static void init() {
         CHANNEL.registerMessage(0, Press.class, Press::encode, Press::decode, Press::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
@@ -97,6 +132,10 @@ public final class Net {
         CHANNEL.registerMessage(2, FxMsg.class, FxMsg::encode, FxMsg::decode, FxMsg::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, AnimMsg.class, AnimMsg::encode, AnimMsg::decode, AnimMsg::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(4, SkillPress.class, SkillPress::encode, SkillPress::decode, SkillPress::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(5, ShinobiSync.class, ShinobiSync::encode, ShinobiSync::decode, ShinobiSync::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
