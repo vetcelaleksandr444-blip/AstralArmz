@@ -25,6 +25,7 @@ import ru.astral.arms.entity.DirtBolt;
 import ru.astral.arms.entity.HolyPike;
 import ru.astral.arms.entity.LightDrone;
 import ru.astral.arms.entity.SpaceRift;
+import ru.astral.arms.entity.ThrownTrident;
 
 import java.util.Random;
 
@@ -53,7 +54,7 @@ public final class Renderers {
 
         @Override
         public boolean shouldRender(SpaceRift e, net.minecraft.client.renderer.culling.Frustum f, double x, double y, double z) {
-            return f.isVisible(e.getBoundingBox().inflate(7));
+            return f.isVisible(e.getBoundingBox().inflate(18));
         }
 
         @Override
@@ -71,12 +72,12 @@ public final class Renderers {
             Random r = new Random(e.getId());
             for (int i = 0; i <= n; i++) {
                 double t = (double) i / n;
-                double s = (t - 0.5) * 2 * open;
-                double jag = (i == 0 || i == n) ? 0 : (r.nextDouble() - 0.5) * 0.5;
-                double width = Math.sin(Math.PI * t) * 0.75 * close * (0.6 + r.nextDouble() * 0.8);
-                Vec3 mid = new Vec3(s * 4.5, s * 1.9 + jag, 0);
-                top[i] = mid.add(0, width, 0);
-                bottom[i] = mid.add(0, -width, 0);
+                double jag = (i == 0 || i == n) ? 0 : (r.nextDouble() - 0.5) * 0.45;
+                double width = Math.sin(Math.PI * t) * 0.8 * close * (0.6 + r.nextDouble() * 0.8);
+                // from just ahead of the player out to 16 blocks, opening near to far
+                Vec3 mid = new Vec3(jag, -1.2 + t * 0.7 + jag * 0.4, 1.5 + t * 14.5 * open);
+                top[i] = mid.add(width, 0, 0);
+                bottom[i] = mid.add(-width, 0, 0);
             }
             VertexConsumer hole = buffers.getBuffer(RenderType.endPortal());
             for (int i = 0; i < n; i++) {
@@ -86,14 +87,19 @@ public final class Renderers {
             }
             VertexConsumer glow = buffers.getBuffer(RenderType.lightning());
             int a = (int) (230 * close);
+            for (int i = 0; i < n; i++) {   // the upright blade of the cut
+                Vec3 m1 = top[i].add(bottom[i]).scale(0.5), m2 = top[i + 1].add(bottom[i + 1]).scale(0.5);
+                double h1 = top[i].distanceTo(bottom[i]) * 0.55, h2 = top[i + 1].distanceTo(bottom[i + 1]) * 0.55;
+                Draw.quad(glow, m, m1.add(0, h1, 0), m2.add(0, h2, 0), m2.add(0, -h2, 0), m1.add(0, -h1, 0), 120, 60, 230, a / 2);
+            }
             for (int i = 0; i < n; i++) {
                 Draw.beam(glow, m, top[i], top[i + 1], 0.07, 170, 90, 255, a);
                 Draw.beam(glow, m, bottom[i], bottom[i + 1], 0.07, 170, 90, 255, a);
                 Draw.beam(glow, m, top[i], top[i + 1], 0.02, 255, 255, 255, a);
                 if (i % 5 == 2) {   // cracks spreading from the tear
-                    Vec3 tip = top[i].add((r.nextDouble() - 0.5) * 2, 0.5 + r.nextDouble(), 0);
+                    Vec3 tip = top[i].add(0.5 + r.nextDouble(), r.nextDouble() * 1.4, (r.nextDouble() - 0.5) * 2);
                     Draw.beam(glow, m, top[i], tip, 0.025, 220, 200, 255, a);
-                    Vec3 low = bottom[i].add((r.nextDouble() - 0.5) * 2, -0.5 - r.nextDouble(), 0);
+                    Vec3 low = bottom[i].add(-0.5 - r.nextDouble(), r.nextDouble() * 1.4, (r.nextDouble() - 0.5) * 2);
                     Draw.beam(glow, m, bottom[i], low, 0.025, 220, 200, 255, a);
                 }
             }
@@ -152,6 +158,19 @@ public final class Renderers {
                 Draw.beam(glow, m, from, to, 0.18, 255, 214, 110, 120);
                 Draw.beam(glow, m, from, to, 0.05, 255, 255, 240, 255);
             }
+        }
+    }
+
+    public static class Trident extends Base<ThrownTrident> {
+        public Trident(EntityRendererProvider.Context ctx) { super(ctx); }
+
+        @Override
+        public void render(ThrownTrident e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(-e.getViewYRot(partial)));
+            pose.mulPose(Axis.XP.rotationDegrees(e.getViewXRot(partial) + 90));
+            item(AstralArms.LAGONSER.get(), e, pose, buffers, 0xF000F0);
+            pose.popPose();
         }
     }
 

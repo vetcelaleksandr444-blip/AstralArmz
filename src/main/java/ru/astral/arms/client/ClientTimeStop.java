@@ -29,7 +29,7 @@ import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
 
-/** JoJo-style visuals: inverted colours, gears, a giant clock, frozen animations. */
+/** JoJo-style visuals: a negative flash, a colour grade, gears, a giant clock, frozen animations. */
 @Mod.EventBusSubscriber(modid = AstralArms.ID, value = Dist.CLIENT)
 public final class ClientTimeStop {
     private static final ResourceLocation INVERT = new ResourceLocation("shaders/post/invert.json");
@@ -41,6 +41,9 @@ public final class ClientTimeStop {
     private static AABB box;
     private static int ticks;
     private static boolean inverted;
+    private static int age;             // ticks since the stop began
+    private static ResourceLocation applied;
+    private static final ResourceLocation GRADE = new ResourceLocation("shaders/post/astralarms_timestop.json");
     private static final Set<Entity> frozen = new HashSet<>();
 
     public static void receive(UUID who, BlockPos pos, int remaining) {
@@ -48,6 +51,7 @@ public final class ClientTimeStop {
             stop();
             return;
         }
+        if (ticks <= 0) age = 0;
         caster = who;
         center = pos;
         ticks = remaining;
@@ -79,8 +83,11 @@ public final class ClientTimeStop {
             if (box.contains(e.position()) && frozen.add(e)) e.canUpdate(false);
         }
         boolean inside = box.contains(mc.player.position());
-        if (inside && mc.gameRenderer.currentEffect() == null) {
-            mc.gameRenderer.loadEffect(INVERT);
+        // A short negative flash while the dome bursts out, then the softer grade.
+        ResourceLocation wanted = ++age < 14 ? INVERT : GRADE;
+        if (inside && (mc.gameRenderer.currentEffect() == null || !wanted.equals(applied))) {
+            mc.gameRenderer.loadEffect(wanted);
+            applied = wanted;
             inverted = true;
         } else if (!inside && inverted) {
             mc.gameRenderer.shutdownEffect();

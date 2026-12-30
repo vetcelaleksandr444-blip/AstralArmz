@@ -20,7 +20,6 @@ import ru.astral.arms.AstralArms;
 import ru.astral.arms.logic.Charm;
 import ru.astral.arms.logic.Damage;
 import ru.astral.arms.logic.Progress;
-import ru.astral.arms.logic.RifleAbilities;
 
 import java.util.Comparator;
 import java.util.UUID;
@@ -92,12 +91,12 @@ public class LightDrone extends BaseEntity {
     private void strike(ServerLevel level, Player p) {
         LivingEntity victim = target;
         Vec3 at = victim.getBoundingBox().getCenter();
-        float amount = RifleAbilities.isBoss(victim) ? 40f : Float.MAX_VALUE;
+        float amount = 22f;      // a ravager (100 HP) falls after five shots
         Damage.deal(victim, level.damageSources().indirectMagic(this, p), amount, owner, Progress.RIFLE);
         HolyPike pike = new HolyPike(AstralArms.PIKE.get(), level);
         pike.setPos(at.x, at.y + 0.5, at.z);
         pike.launch(owner, victim.getId());
-        level.addFreshEntity(pike);
+        if (!victim.isAlive()) level.addFreshEntity(pike);    // the pike only rises from the fallen
         release();
     }
 

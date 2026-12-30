@@ -9,6 +9,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import ru.astral.arms.AstralArms;
 import ru.astral.arms.Net;
+import ru.astral.arms.item.AstralWeapon;
 
 /** Turns mouse buttons and Z into packets while one of the weapons is held. */
 @Mod.EventBusSubscriber(modid = AstralArms.ID, value = Dist.CLIENT)
@@ -22,16 +23,16 @@ public final class ClientInput {
     @SubscribeEvent
     public static void click(InputEvent.InteractionKeyMappingTriggered e) {
         var player = Minecraft.getInstance().player;
-        if (player == null || !player.getMainHandItem().is(AstralArms.STORM_RIFLE.get())) return;
-        if (e.isAttack()) {
-            send(Net.Action.SHOOT);
-        } else if (e.isUseItem()) {
+        if (player == null || !(player.getMainHandItem().getItem() instanceof AstralWeapon w)) return;
+        if (e.isAttack() && w.customAttack()) {
+            send(Net.Action.PRIMARY);
+        } else if (e.isUseItem() && w.customUse()) {
             if (e.getHand() == InteractionHand.MAIN_HAND && !useHeld) {
                 useHeld = true;
-                send(Net.Action.MARK);
+                send(Net.Action.SECONDARY);
             }
-        } else if (e.isPickBlock()) {
-            send(Net.Action.ACTIVATE);
+        } else if (e.isPickBlock() && w.customPick()) {
+            send(Net.Action.MIDDLE);
         } else {
             return;
         }

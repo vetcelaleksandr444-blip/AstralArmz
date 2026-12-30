@@ -27,5 +27,20 @@
  "subtitles.astralarms.rifle_shot": "Выстрел",
  "subtitles.astralarms.mark": "Цель отмечена",
  "subtitles.astralarms.charm": "Подчинение",
- "subtitles.astralarms.holy_beam": "Луч света"
+ "subtitles.astralarms.holy_beam": "Луч света",
+ "item.astralarms.lagonser": "Лагонсер",
+ "item.astralarms.eclipse_tether": "Грави-Цепь Эклипса",
+ "item.astralarms.shift_glass": "Песочный маятник Сдвига",
+ "entity.astralarms.thrown_lagonser": "Лагонсер",
+ "msg.astralarms.ash": "Зола: защита и откат",
+ "msg.astralarms.quartz": "Кварц: атака",
+ "tip.astralarms.lagonser": "ПКМ: бросок. Z: водяные сферы",
+ "tip.astralarms.tether": "ЛКМ: укол, размах, взрыв. ПКМ: рывок (с Shift обмен). Z: астро-паутина",
+ "tip.astralarms.glass": "ЛКМ: крошка, струя, детонация. ПКМ: инверсия. Z: смерч",
+ "subtitles.astralarms.waterfall": "waterfall",
+ "subtitles.astralarms.trident_throw": "trident throw",
+ "subtitles.astralarms.chain": "chain",
+ "subtitles.astralarms.grav_burst": "grav burst",
+ "subtitles.astralarms.sand": "sand",
+ "subtitles.astralarms.glass_flip": "glass flip"
 }

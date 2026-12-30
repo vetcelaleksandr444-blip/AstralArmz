@@ -17,10 +17,18 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /** Has no durability at all, so it can never break. Buttons are handled on the client. */
-public class StormRifleItem extends Item {
+public class StormRifleItem extends Item implements AstralWeapon {
     public StormRifleItem() {
         super(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
     }
+
+    @Override public boolean customAttack() { return true; }
+    @Override public boolean customUse() { return true; }
+    @Override public boolean customPick() { return true; }
+    @Override public void primary(net.minecraft.server.level.ServerPlayer p) { ru.astral.arms.logic.RifleAbilities.shoot(p); }
+    @Override public void secondary(net.minecraft.server.level.ServerPlayer p) { ru.astral.arms.logic.RifleAbilities.mark(p); }
+    @Override public void middle(net.minecraft.server.level.ServerPlayer p) { ru.astral.arms.logic.RifleAbilities.activate(p); }
+    @Override public void ability(net.minecraft.server.level.ServerPlayer p) { ru.astral.arms.logic.RifleAbilities.summonDrone(p); }
 
     @Override
     public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) { return false; }

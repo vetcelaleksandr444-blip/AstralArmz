@@ -16,6 +16,19 @@ public final class ClientSetup {
     public static final KeyMapping ABILITY = new KeyMapping("key.astralarms.ability",
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_Z, "key.categories.astralarms");
 
+    /** Model switching: the thrown trident leaves the hand, the hourglass changes its sand. */
+    @SubscribeEvent
+    public static void setup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) {
+        e.enqueueWork(() -> {
+            net.minecraft.client.renderer.item.ItemProperties.register(AstralArms.LAGONSER.get(),
+                    new net.minecraft.resources.ResourceLocation(AstralArms.ID, "thrown"),
+                    (stack, level, entity, seed) -> stack.hasTag() && stack.getTag().getBoolean("thrown") ? 1 : 0);
+            net.minecraft.client.renderer.item.ItemProperties.register(AstralArms.GLASS.get(),
+                    new net.minecraft.resources.ResourceLocation(AstralArms.ID, "ash"),
+                    (stack, level, entity, seed) -> stack.hasTag() && stack.getTag().getBoolean("ash") ? 1 : 0);
+        });
+    }
+
     @SubscribeEvent
     public static void keys(RegisterKeyMappingsEvent e) { e.register(ABILITY); }
 
@@ -25,6 +38,7 @@ public final class ClientSetup {
         e.registerEntityRenderer(AstralArms.BOLT.get(), Renderers.Bolt::new);
         e.registerEntityRenderer(AstralArms.DRONE.get(), Renderers.Drone::new);
         e.registerEntityRenderer(AstralArms.PIKE.get(), Renderers.Pike::new);
+        e.registerEntityRenderer(AstralArms.TRIDENT.get(), Renderers.Trident::new);
     }
 
     @SubscribeEvent

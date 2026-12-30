@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " H ",
+  " T ",
+  " N "
+ ],
+ "key": {
+  "H": {
+   "item": "minecraft:heart_of_the_sea"
+  },
+  "T": {
+   "item": "minecraft:trident"
+  },
+  "N": {
+   "item": "minecraft:nether_star"
+  }
+ },
+ "result": {
+  "item": "astralarms:lagonser"
+ }
+}

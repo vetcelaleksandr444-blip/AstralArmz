@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GGG",
+  " N ",
+  "SSS"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "S": {
+   "item": "minecraft:soul_sand"
+  },
+  "N": {
+   "item": "minecraft:nether_star"
+  }
+ },
+ "result": {
+  "item": "astralarms:shift_glass"
+ }
+}

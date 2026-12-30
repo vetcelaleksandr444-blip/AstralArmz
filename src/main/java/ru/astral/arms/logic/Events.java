@@ -30,6 +30,8 @@ public final class Events {
         if (e.phase == TickEvent.Phase.END && e.level instanceof ServerLevel level) {
             TimeStop.tick(level);
             Charm.tickFlames(level);
+            TetherAbilities.tick(level);
+            GlassAbilities.tick(level);
         }
     }
 
@@ -48,11 +50,34 @@ public final class Events {
         var attacker = e.getSource().getEntity();
         if (attacker != null) {
             // Frozen beings cannot attack, charmed mobs never hurt their master or each other.
-            if (TimeStop.isFrozen(attacker)) e.setCanceled(true);
+            if (TimeStop.isFrozen(attacker) || TetherAbilities.isStunned(attacker)) e.setCanceled(true);
             if (Charm.isCharmed(attacker) && (e.getEntity().getUUID().equals(Charm.owner(attacker)) || Charm.isCharmed(e.getEntity())))
                 e.setCanceled(true);
         }
         if (TimeStop.isFrozen(e.getEntity())) e.getEntity().invulnerableTime = 0;
+    }
+
+    /** Water orbs soak 20%, the ash vessel pays part of the damage back. */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void protect(LivingHurtEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        if (TridentAbilities.hasOrbs(p)) e.setAmount(e.getAmount() * 0.8f);
+        GlassAbilities.onPlayerHurt(p, e.getAmount());
+    }
+
+    /** No fall damage right after a tether dash. */
+    @SubscribeEvent
+    public static void fall(net.minecraftforge.event.entity.living.LivingFallEvent e) {
+        if (e.getEntity().getPersistentData().getLong("aw_nofall") > e.getEntity().level().getGameTime()) e.setCanceled(true);
+    }
+
+    /** The sandstone wall of the glass leaves no drops. */
+    @SubscribeEvent
+    public static void breakBlock(net.minecraftforge.event.level.BlockEvent.BreakEvent e) {
+        if (GlassAbilities.isTemporary(e.getLevel(), e.getPos())) {
+            e.setCanceled(true);
+            e.getLevel().removeBlock(e.getPos(), false);
+        }
     }
 
     /** Sword progression: bonus damage applies to normal hits and the space cut alike. */
@@ -120,12 +145,18 @@ public final class Events {
 
     @SubscribeEvent
     public static void logout(PlayerEvent.PlayerLoggedOutEvent e) {
-        RifleAbilities.forget(e.getEntity().getUUID());
+        var id = e.getEntity().getUUID();
+        RifleAbilities.forget(id);
+        TetherAbilities.forget(id);
+        GlassAbilities.forget(id);
+        TridentAbilities.forget(id);
     }
 
     @SubscribeEvent
     public static void stopping(ServerStoppingEvent e) {
         TimeStop.endAll();
         Charm.clear();
+        TetherAbilities.clear();
+        GlassAbilities.clear();
     }
 }

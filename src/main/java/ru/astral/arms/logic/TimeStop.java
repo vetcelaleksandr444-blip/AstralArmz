@@ -59,6 +59,7 @@ public final class TimeStop {
         ZONES.put(level, zone);
         Progress.setCooldown(player, "stopReady", COOLDOWN);
         Net.toDimension(level, new Net.StopState(zone.caster, zone.center, ticks));
+        Fx.send(level, Fx.Type.TIME_DOME, -1, player.position().add(0, 1, 0), player.position(), HALF_WIDTH, ticks);
         level.playSound(null, player.blockPosition(), AstralArms.S_TIME_STOP.get(), SoundSource.PLAYERS, 4f, 1f);
     }
 
@@ -70,6 +71,7 @@ public final class TimeStop {
 
     private static boolean exempt(Zone z, Entity e) {
         if (e.getUUID().equals(z.caster) || e instanceof SpaceRift) return true;
+        if (e instanceof ru.astral.arms.entity.ThrownTrident t && z.caster.equals(t.ownerId())) return true;
         if (e instanceof LightDrone d && z.caster.equals(d.ownerId())) return true;
         if (e instanceof ServerPlayer p && (p.isSpectator() || p.isCreative())) return true;
         // Freshly fired projectiles fly a little and then hang in the air.
@@ -117,6 +119,7 @@ public final class TimeStop {
     public static void end(ServerLevel level) {
         Zone z = ZONES.remove(level);
         if (z == null) return;
+        Fx.stop(level, Fx.Type.TIME_DOME, -1);
         z.frozen.values().forEach(f -> { if (!(f.entity() instanceof ServerPlayer)) release(f.entity()); });
         Net.toDimension(level, new Net.StopState(z.caster, z.center, 0));
         level.playSound(null, z.center, AstralArms.S_TIME_RESUME.get(), SoundSource.PLAYERS, 4f, 1f);

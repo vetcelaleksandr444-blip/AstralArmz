@@ -20,13 +20,16 @@ import ru.astral.arms.logic.Progress;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class SpaceBladeItem extends SwordItem {
+public class SpaceBladeItem extends SwordItem implements AstralWeapon {
     private static final float CUT_DAMAGE = 35f;
     private static final double CUT_LENGTH = 16;
 
     public SpaceBladeItem() {
         super(Tiers.NETHERITE, 9, -2.4f, new Item.Properties().fireResistant().rarity(Rarity.EPIC));
     }
+
+    @Override
+    public void ability(net.minecraft.server.level.ServerPlayer p) { ru.astral.arms.logic.TimeStop.cast(p); }
 
     @Override
     public boolean isDamageable(ItemStack stack) { return false; }
@@ -57,9 +60,8 @@ public class SpaceBladeItem extends SwordItem {
         if (world instanceof ServerLevel level) {
             Vec3 eye = player.getEyePosition();
             Vec3 look = player.getLookAngle();
-            Vec3 mid = eye.add(look.scale(6));
             SpaceRift rift = new SpaceRift(AstralArms.RIFT.get(), level);
-            rift.moveTo(mid.x, mid.y, mid.z, player.getYRot(), player.getXRot());
+            rift.moveTo(eye.x, eye.y, eye.z, player.getYRot(), player.getXRot());
             level.addFreshEntity(rift);
             Vec3 end = eye.add(look.scale(CUT_LENGTH));
             var area = player.getBoundingBox().expandTowards(look.scale(CUT_LENGTH)).inflate(3);

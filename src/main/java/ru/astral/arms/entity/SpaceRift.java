@@ -16,7 +16,9 @@ public class SpaceRift extends BaseEntity {
         if (level().isClientSide) {
             for (int i = 0; i < 3; i++) {
                 level().addParticle(ParticleTypes.REVERSE_PORTAL,
-                        getX() + random.nextGaussian() * 1.5, getY() + random.nextGaussian(), getZ() + random.nextGaussian() * 1.5, 0, 0, 0);
+                        getX() + getLookAngle().x * (2 + i * 5) + random.nextGaussian() * 0.5,
+                        getY() - 1 + getLookAngle().y * (2 + i * 5) + random.nextGaussian() * 0.5,
+                        getZ() + getLookAngle().z * (2 + i * 5) + random.nextGaussian() * 0.5, 0, 0, 0);
             }
         } else if (tickCount > LIFE) {
             discard();

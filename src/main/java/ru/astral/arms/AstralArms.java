@@ -21,6 +21,10 @@ import ru.astral.arms.entity.DirtBolt;
 import ru.astral.arms.entity.HolyPike;
 import ru.astral.arms.entity.LightDrone;
 import ru.astral.arms.entity.SpaceRift;
+import ru.astral.arms.entity.ThrownTrident;
+import ru.astral.arms.item.EclipseTetherItem;
+import ru.astral.arms.item.LagonserItem;
+import ru.astral.arms.item.ShiftGlassItem;
 import ru.astral.arms.item.SpaceBladeItem;
 import ru.astral.arms.item.StormRifleItem;
 
@@ -36,6 +40,13 @@ public class AstralArms {
 
     public static final RegistryObject<Item> SPACE_BLADE = ITEMS.register("space_blade", SpaceBladeItem::new);
     public static final RegistryObject<Item> STORM_RIFLE = ITEMS.register("storm_rifle", StormRifleItem::new);
+    public static final RegistryObject<Item> LAGONSER = ITEMS.register("lagonser", LagonserItem::new);
+    public static final RegistryObject<Item> TETHER = ITEMS.register("eclipse_tether", EclipseTetherItem::new);
+    public static final RegistryObject<Item> GLASS = ITEMS.register("shift_glass", ShiftGlassItem::new);
+    public static final RegistryObject<Item> CORE_MODEL = prop("tether_core");
+    public static final RegistryObject<Item> LINK_MODEL = prop("tether_link");
+    public static final RegistryObject<Item> ORB_MODEL = prop("water_orb");
+    public static final RegistryObject<Item> SHARD_MODEL = prop("sand_shard");
     /* Hidden items: only used to draw the drone and the pike with their 3D models. */
     public static final RegistryObject<Item> DRONE_MODEL = ITEMS.register("light_drone", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> PIKE_MODEL = ITEMS.register("holy_pike", () -> new Item(new Item.Properties()));
@@ -45,6 +56,13 @@ public class AstralArms {
     public static final RegistryObject<EntityType<LightDrone>> DRONE = entity("light_drone", LightDrone::new, 0.7f, 0.5f);
     public static final RegistryObject<EntityType<HolyPike>> PIKE = entity("holy_pike", HolyPike::new, 0.4f, 0.4f);
 
+    public static final RegistryObject<EntityType<ThrownTrident>> TRIDENT = entity("thrown_lagonser", ThrownTrident::new, 0.6f, 0.6f);
+    public static final RegistryObject<SoundEvent> S_WATERFALL = sound("waterfall");
+    public static final RegistryObject<SoundEvent> S_THROW = sound("trident_throw");
+    public static final RegistryObject<SoundEvent> S_CHAIN = sound("chain");
+    public static final RegistryObject<SoundEvent> S_BURST = sound("grav_burst");
+    public static final RegistryObject<SoundEvent> S_SAND = sound("sand");
+    public static final RegistryObject<SoundEvent> S_FLIP = sound("glass_flip");
     public static final RegistryObject<SoundEvent> S_TIME_STOP = sound("time_stop");
     public static final RegistryObject<SoundEvent> S_TIME_RESUME = sound("time_resume");
     public static final RegistryObject<SoundEvent> S_SLASH = sound("slash");
@@ -65,7 +83,14 @@ public class AstralArms {
                 .displayItems((params, out) -> {
                     out.accept(SPACE_BLADE.get());
                     out.accept(STORM_RIFLE.get());
+                    out.accept(LAGONSER.get());
+                    out.accept(TETHER.get());
+                    out.accept(GLASS.get());
                 }).build());
+    }
+
+    private static RegistryObject<Item> prop(String name) {
+        return ITEMS.register(name, () -> new Item(new Item.Properties()));
     }
 
     private static <T extends Entity> RegistryObject<EntityType<T>> entity(String name, EntityType.EntityFactory<T> f, float w, float h) {

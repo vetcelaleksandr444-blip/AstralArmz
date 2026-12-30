@@ -46,5 +46,41 @@
    "astralarms:holy_beam"
   ],
   "subtitle": "subtitles.astralarms.holy_beam"
+ },
+ "waterfall": {
+  "sounds": [
+   "astralarms:waterfall"
+  ],
+  "subtitle": "subtitles.astralarms.waterfall"
+ },
+ "trident_throw": {
+  "sounds": [
+   "astralarms:trident_throw"
+  ],
+  "subtitle": "subtitles.astralarms.trident_throw"
+ },
+ "chain": {
+  "sounds": [
+   "astralarms:chain"
+  ],
+  "subtitle": "subtitles.astralarms.chain"
+ },
+ "grav_burst": {
+  "sounds": [
+   "astralarms:grav_burst"
+  ],
+  "subtitle": "subtitles.astralarms.grav_burst"
+ },
+ "sand": {
+  "sounds": [
+   "astralarms:sand"
+  ],
+  "subtitle": "subtitles.astralarms.sand"
+ },
+ "glass_flip": {
+  "sounds": [
+   "astralarms:glass_flip"
+  ],
+  "subtitle": "subtitles.astralarms.glass_flip"
  }
 }
